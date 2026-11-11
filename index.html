@@ -3,7 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NexusAI</title>
+    <script>
+      // Safeguard against third-party browser extensions attempting to assign window.fetch
+      (function() {
+        try {
+          var currentFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() {
+              return currentFetch;
+            },
+            set: function(fn) {
+              currentFetch = fn;
+            }
+          });
+        } catch (_) {}
+
+        // Prevent external extension errors from breaking application window listeners
+        window.addEventListener('error', function(e) {
+          if (e && e.filename && e.filename.indexOf('chrome-extension://') !== -1) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true);
+      })();
+    </script>
+    <title>NexusAI Digital Services - Scalable AI & Software Solutions</title>
+    <meta name="description" content="A global AI and digital technology services company delivering scalable, production-grade AI systems, software solutions, and data-driven digital services for businesses and individuals worldwide." />
+    <meta property="og:title" content="NexusAI Digital Services" />
+    <meta property="og:description" content="A global AI and digital technology services company delivering scalable, production-grade AI systems, software solutions, and data-driven digital services." />
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4543349045765374"
+     crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="root"></div>

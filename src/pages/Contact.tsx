@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, MessageSquare, Briefcase } from 'lucide-react';
 import { Button } from '../components/ui/Button';
